@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:'Segoe UI',cursive;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Background glow */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:radial-gradient(circle,#ff1493 0%,black 70%);
+  animation:pulse 4s infinite;
+  z-index:-1;
+}
+@keyframes pulse{
+  0%{opacity:0.7;}
+  50%{opacity:1;}
+  100%{opacity:0.7;}
+}
+
+/* PASSWORD SCREEN */
+#lock{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:rgba(0,0,0,0.95);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+#lock input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  text-align:center;
+}
+
+#lock button{
+  margin-top:10px;
+  padding:8px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff1493;
+  color:white;
+  cursor:pointer;
+}
+
+/* ENVELOPE */
+.envelope{
+  width:320px;
+  height:200px;
+  margin:200px auto 20px;
+  background:white;
+  border-radius:15px;
+  box-shadow:0 0 40px #ff1493;
+  cursor:pointer;
+  position:relative;
+  perspective:1000px;
+  display:none;
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100px;
+  background:white;
+  top:0;
+  transform-origin:top;
+  transition:1s;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* LETTER */
+.letter{
+  display:none;
+  width:320px;
+  margin:20px auto;
+  background:#fff0f5;
+  color:#ff1493;
+  padding:25px;
+  border-radius:15px;
+  line-height:1.6;
+  font-size:14px;
+  box-shadow:0 0 25px #ff1493;
+  animation:fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.letter img{
+  width:220px;
+  height:auto;
+  display:block;
+  margin:0 auto 15px;
+  border-radius:15px;
+}
+
+/* Proposal button inside letter */
+#proposalBtn{
+  display:none;
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff1493;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Proposal popup */
+#proposal{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  color:#ff1493;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 0 40px #ff1493;
+  z-index:1000;
+}
+
+#proposal button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff1493;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- PASSWORD SCREEN -->
+<div id="lock">
+  <h2>Enter Our Love Password 💕</h2>
+  <input type="password" id="pass" placeholder="Combine Name">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- ENVELOPE -->
+<div class="envelope" id="env" onclick="openEnvelope()">
+  <div class="flap"></div>
+</div>
+
+<!-- LETTER -->
+<div class="letter" id="letter">
+<img src="suvi.jpg">
+
+You are the most beautiful part of my life. 💖<br>
+My heart feels safe with you.<br>
+Every moment with you is special. 😍💖<br><br>
+
+I love you more than words can ever explain.<br>
+You are my happiness, my heart, my forever Love 💌.<br><br>
+
+I promise to love you more every single day.<br>
+You are my forever Love My World.<br><br>
+
+Happy Birthday Mazi Sonpapdi 😘💕💕<br><br>
+
+Forever Yours,<br>
+Tanu 💕
+
+<br><br>
+<!-- Proposal button inside letter -->
+<button id="proposalBtn" onclick="showProposal()">
+Open Proposal 💍
+</button>
+</div>
+
+<!-- PROPOSAL POPUP -->
+<div id="proposal">
+<h2>Will you be mine forever? 💍</h2>
+<button onclick="yes()">YES 💖</button>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+<source src="galavarkhali.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function unlock(){
+  if(document.getElementById("pass").value==="SuVi"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("env").style.display="block";
+  } else{
+    alert("Wrong password 😜");
+  }
+}
+
+function openEnvelope(){
+  document.getElementById("env").classList.add("open");
+  document.getElementById("letter").style.display="block";
+  document.getElementById("proposalBtn").style.display="inline-block";
+}
+
+function showProposal(){
+  document.getElementById("proposal").style.display="block";
+}
+
+function yes(){
+  alert("Forever Starts Now 💍😭❤️");
+}
+</script>
+
+</body>
+</html>
